@@ -1,8 +1,11 @@
 # rdo-guard
+I wrote the code in this project with help from an AI assistant (Claude, by Anthropic). I designed the features, directed every change, and tested and tuned the results on my own setup (Arch Linux, Steam/Proton). Review the code before you rely on it. Bug reports and improvements are welcome.
 
 A peer firewall for **Red Dead Online on Linux**. Run solo or friends-only public lobbies, and kick out modders and griefers. rdo-guard shows a live table of every player your game is talking to, flags suspicious traffic, and blocks the players you choose, or the obvious attackers automatically, with `nftables`.
 
-It never touches the game itself. There's no injection, no memory access and no game files. It only decides which network packets your computer accepts.
+It never touches the game itself. No injection, no memory access, and no game files. It only decides which network packets your computer accepts.
+
+RDO traffic is encrypted; we can't be certain which username matches an IP address; we can only see the IP addresses sending traffic. This firewall uses an algorithm to determine who is cheating; it's not 100% accurate. AI is great for finding patterns, and that's what this firewall does. From what I can tell, blocking a cheater's connection will not completely stop them from affecting your gameplay, but it does have unpredictable game-altering effects. I believe that when one connection is blocked, that same traffic may still reach you through another peer or through a Rockstar relay. It does, however, break their game, and that's good enough for me. If you have any improvements or suggestions, please share them here; we can work on this together. 
 
 ## Features
 
